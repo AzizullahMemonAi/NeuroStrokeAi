@@ -1,0 +1,24 @@
+# Core
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+joblib>=1.3.0
+
+# Web App
+flask>=3.0.0
+gunicorn>=21.2.0
+
+# GUI Desktop App (Preserved)
+PyQt5>=5.15.0
+
+# ML
+xgboost>=1.7.0
+imbalanced-learn>=0.10.0
+
+# Image Processing (Preserved)
+Pillow>=10.0.0
+
+# Visualization (for training only - Preserved)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+

@@ -1,0 +1,113 @@
+{
+  "dataset_shape": [
+    55110,
+    11
+  ],
+  "total_rows": 55110,
+  "stroke_cases": 25249,
+  "non_stroke_cases": 29861,
+  "stroke_rate": 45.81564144438396,
+  "feature_count": 19,
+  "feature_names": [
+    "Age",
+    "Gender",
+    "Hypertension",
+    "Heart Disease",
+    "Marital Status",
+    "Work Type",
+    "Residence Type",
+    "Average Glucose Level",
+    "Body Mass Index (BMI)",
+    "Smoking Status",
+    "Age_x_Glucose",
+    "Age_x_BMI",
+    "Glucose_x_BMI",
+    "Age_x_Hypertension",
+    "Glucose_x_Hypertension",
+    "BMI_x_Hypertension",
+    "Age_sq",
+    "Glucose_sq",
+    "BMI_sq"
+  ],
+  "categorical_features": [
+    "Gender",
+    "Marital Status",
+    "Work Type",
+    "Residence Type",
+    "Smoking Status"
+  ],
+  "continuous_features": [
+    "Age",
+    "Average Glucose Level",
+    "Body Mass Index (BMI)"
+  ],
+  "train_shape": [
+    44088,
+    19
+  ],
+  "test_shape": [
+    11022,
+    19
+  ],
+  "model_results": [
+    {
+      "Model": "Random Forest",
+      "Accuracy": 0.9260569769551805,
+      "Precision": 0.9115646258503401,
+      "Recall": 0.9287128712871288,
+      "F1-Score": 0.920058852378617,
+      "AUC-ROC": 0.9799967505122916
+    },
+    {
+      "Model": "XGBoost",
+      "Accuracy": 0.9318635456360007,
+      "Precision": 0.9248863411741451,
+      "Recall": 0.9265346534653466,
+      "F1-Score": 0.9257097635770106,
+      "AUC-ROC": 0.9828170405788067
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Accuracy": 0.9325893667211033,
+      "Precision": 0.9256770112670488,
+      "Recall": 0.9273267326732674,
+      "F1-Score": 0.9265011376001583,
+      "AUC-ROC": 0.9836635984428985
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.9211576846307385,
+      "Precision": 0.8990265317808742,
+      "Recall": 0.9326732673267327,
+      "F1-Score": 0.9155408688891049,
+      "AUC-ROC": 0.9742924406305333
+    },
+    {
+      "Model": "Ensemble (Voting)",
+      "Accuracy": 0.9319542732716385,
+      "Precision": 0.9178002331908278,
+      "Recall": 0.9352475247524753,
+      "F1-Score": 0.9264417418595527,
+      "AUC-ROC": 0.9824777675356283
+    }
+  ],
+  "threshold": 0.4800000000000001,
+  "confusion_matrix": [
+    [
+      5549,
+      423
+    ],
+    [
+      327,
+      4723
+    ]
+  ],
+  "kaggle_shape": [
+    5110,
+    12
+  ],
+  "merged_shape": [
+    1000,
+    34
+  ]
+}

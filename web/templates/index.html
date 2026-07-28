@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroStroke AI - Cerebral Stroke Prediction</title>
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#0a0e17">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div id="three-container"></div>
+
+        <!-- LOGIN SCREEN -->
+        <div id="loginScreen" class="screen">
+            <div class="glass-card auth-card">
+                <div class="auth-header">
+                    <h1>NeuroStroke AI</h1>
+                    <p>Cerebral Stroke Risk Assessment Platform</p>
+                </div>
+                <form id="loginForm" onsubmit="return doLogin(event)">
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPass" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="glass-btn primary-btn">Sign In</button>
+                    <p class="switch-text">Don't have an account? <a href="#" onclick="showRegister()">Create Account</a></p>
+                </form>
+                <form id="registerForm" onsubmit="return doRegister(event)" style="display:none">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="regName" placeholder="Your full name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="regEmail" placeholder="Your email" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="regPhone" placeholder="Optional">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="regPass" placeholder="Min 4 characters" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="regConfirm" placeholder="Confirm password" required>
+                    </div>
+                    <button type="submit" class="glass-btn primary-btn">Register</button>
+                    <p class="switch-text">Already have an account? <a href="#" onclick="showLogin()">Sign In</a></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="screen" style="display:none">
+            <nav class="glass-nav">
+                <div class="nav-left">
+                    <div class="nav-brand">
+                        <span class="nav-title">NeuroStroke AI</span>
+                    </div>
+                    <span class="nav-user" id="navUser"></span>
+                </div>
+                <div class="nav-right">
+                    <div class="theme-toggle" onclick="toggleTheme()">
+                        <span class="active" id="themeDark">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </span>
+                        <span id="themeLight">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        </span>
+                    </div>
+                    <button class="glass-btn small-btn" onclick="doLogout()">Logout</button>
+                </div>
+            </nav>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="assessment">Assessment</button>
+                <button class="tab" data-tab="results">Results</button>
+                <button class="tab" data-tab="history">History</button>
+                <button class="tab" data-tab="chat">AI Chat</button>
+                <button class="tab" data-tab="about">About</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- ASSESSMENT -->
+                <div id="tab-assessment" class="tab-pane active">
+                    <div class="glass-card">
+                        <h2>Stroke Risk Assessment</h2>
+                        <form id="assessmentForm" onsubmit="return doPredict(event)">
+                            <div class="form-section">
+                                <h3>Personal Details</h3>
+                                <div class="form-grid">
+                                    <div class="input-group"><label>Age</label><input type="number" id="age" value="45" min="1" max="120" required></div>
+                                    <div class="input-group"><label>Gender</label><select id="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+                                    <div class="input-group"><label>Marital Status</label><select id="marital"><option>Married</option><option>Single</option><option>Divorced</option><option>Widowed</option></select></div>
+                                    <div class="input-group"><label>Residence</label><select id="residence"><option>Urban</option><option>Rural</option></select></div>
+                                    <div class="input-group"><label>Occupation</label><select id="workType"><option>Private</option><option>Self-employed</option><option>Government Job</option><option>Never Worked</option><option>Children</option></select></div>
+                                </div>
+                            </div>
+                            <div class="form-section">
+                                <h3>Medical History</h3>
+                                <div class="form-grid">
+                                    <div class="input-group"><label>High Blood Pressure</label><select id="hypertension"><option>No</option><option>Yes</option></select></div>
+                                    <div class="input-group"><label>Heart Disease</label><select id="heartDisease"><option>No</option><option>Yes</option></select></div>
+                                    <div class="input-group"><label>Previous Stroke</label><select id="strokeHistory"><option>No</option><option>Yes</option></select></div>
+                                    <div class="input-group"><label>Family Stroke History</label><select id="familyHistory"><option>No</option><option>Yes</option></select></div>
+                                </div>
+                            </div>
+                            <div class="form-section">
+                                <h3>Clinical Measurements</h3>
+                                <div class="form-grid">
+                                    <div class="input-group"><label>Blood Glucose (mg/dL)</label><input type="number" id="glucose" value="100" step="0.1" min="50" max="300"></div>
+                                    <div class="input-group"><label>BMI (kg/m<sup>2</sup>)</label><input type="number" id="bmi" value="25" step="0.1" min="10" max="60"></div>
+                                    <div class="input-group"><label>Systolic BP (mmHg)</label><input type="number" id="bpSys" value="120" min="80" max="250"></div>
+                                    <div class="input-group"><label>Diastolic BP (mmHg)</label><input type="number" id="bpDia" value="80" min="40" max="200"></div>
+                                    <div class="input-group"><label>HDL Cholesterol</label><input type="number" id="hdl" value="50" min="20" max="100"></div>
+                                    <div class="input-group"><label>LDL Cholesterol</label><input type="number" id="ldl" value="100" min="30" max="300"></div>
+                                </div>
+                            </div>
+                            <div class="form-section">
+                                <h3>Lifestyle Factors</h3>
+                                <div class="form-grid">
+                                    <div class="input-group"><label>Smoking Status</label><select id="smoking"><option>Non-smoker</option><option>Formerly Smoked</option><option>Currently Smokes</option></select></div>
+                                    <div class="input-group"><label>Alcohol Consumption</label><select id="alcohol"><option>Never</option><option>Rarely</option><option>Social Drinker</option><option>Frequent Drinker</option></select></div>
+                                    <div class="input-group"><label>Physical Activity</label><select id="activity"><option>Low</option><option>Moderate</option><option>High</option></select></div>
+                                    <div class="input-group"><label>Dietary Preference</label><select id="diet"><option>Vegetarian</option><option>Non-Vegetarian</option><option>Vegan</option><option>Pescatarian</option><option>Gluten-Free</option><option>Keto</option><option>Paleo</option></select></div>
+                                    <div class="input-group"><label>Stress Level (1-10)</label><input type="number" id="stress" value="5" min="1" max="10"></div>
+                                    <div class="input-group"><label>Reported Symptoms</label><input type="text" id="symptoms" placeholder="e.g. Headache, Dizziness"></div>
+                                </div>
+                            </div>
+                            <button type="submit" class="glass-btn predict-btn">Analyze Stroke Risk</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- RESULTS -->
+                <div id="tab-results" class="tab-pane">
+                    <div id="resultsContainer">
+                        <div class="glass-card"><h2>Analysis Results</h2><p style="color:#64748b;">Complete the assessment to see your risk analysis.</p></div>
+                    </div>
+                </div>
+
+                <!-- HISTORY -->
+                <div id="tab-history" class="tab-pane">
+                    <div class="glass-card">
+                        <h2>Assessment History</h2>
+                        <div id="historyList"><p style="color:#64748b;">No assessments recorded yet.</p></div>
+                    </div>
+                </div>
+
+                <!-- CHAT -->
+                <div id="tab-chat" class="tab-pane">
+                    <div class="glass-card chat-container">
+                        <h2>Medical AI Assistant</h2>
+                        <div id="chatMessages" class="chat-messages">
+                            <div class="bot-msg">Hello! I can answer questions about stroke symptoms, prevention, treatment, and recovery. How can I help you?</div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="chatInput" placeholder="Ask about stroke..." onkeypress="if(event.key==='Enter') sendChat()">
+                            <button class="send-btn" onclick="sendChat()">Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABOUT -->
+                <div id="tab-about" class="tab-pane">
+                    <div class="glass-card">
+                        <h2>About NeuroStroke AI</h2>
+                        <p style="color:var(--text-secondary);margin-bottom:20px;line-height:1.7;">
+                            NeuroStroke AI is an intelligent clinical decision support system that leverages machine learning
+                            to assess stroke risk based on patient demographics, medical history, clinical measurements,
+                            and lifestyle factors. The platform uses a trained Random Forest classifier with engineered
+                            interaction features to deliver accurate risk predictions.
+                        </p>
+                        <div class="about-grid">
+                            <div class="about-stat">
+                                <div class="about-stat-value">94.7%</div>
+                                <div class="about-stat-label">Model Accuracy</div>
+                            </div>
+                            <div class="about-stat">
+                                <div class="about-stat-value">21</div>
+                                <div class="about-stat-label">Clinical Features</div>
+                            </div>
+                            <div class="about-stat">
+                                <div class="about-stat-value">5K+</div>
+                                <div class="about-stat-label">Training Samples</div>
+                            </div>
+                            <div class="about-stat">
+                                <div class="about-stat-value">Real-time</div>
+                                <div class="about-stat-label">Inference Speed</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card" style="margin-top:20px;">
+                        <h2>Stroke Statistics & Model Performance</h2>
+                        <div class="charts-row">
+                            <div class="result-card chart-card">
+                                <h3 style="text-align:center;">Model Performance Metrics</h3>
+                                <div class="chart-wrap"><canvas id="aboutModelChart"></canvas></div>
+                            </div>
+                            <div class="result-card chart-card">
+                                <h3 style="text-align:center;">Stroke Risk by Age Group</h3>
+                                <div class="chart-wrap"><canvas id="aboutAgeChart"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="charts-row">
+                            <div class="result-card chart-card">
+                                <h3 style="text-align:center;">Risk Factor Distribution</h3>
+                                <div class="chart-wrap"><canvas id="aboutFactorChart"></canvas></div>
+                            </div>
+                            <div class="result-card chart-card">
+                                <h3 style="text-align:center;">Prevention Impact</h3>
+                                <div class="chart-wrap"><canvas id="aboutPreventChart"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="charts-row" style="grid-template-columns: 1fr; max-width: 500px; margin: 16px auto 0;">
+                            <div class="result-card chart-card">
+                                <h3 style="text-align:center;">General Risk Category Distribution</h3>
+                                <div class="chart-wrap"><canvas id="aboutRiskPieChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOADING -->
+        <div id="loading" class="loading-overlay" style="display:none">
+            <div class="loader-ring">
+                <div class="loader-ring-light"></div>
+                <div class="loader-ring-light" style="animation-delay:-0.45s"></div>
+                <div class="loader-ring-light" style="animation-delay:-0.3s"></div>
+                <div class="loader-ring-light" style="animation-delay:-0.15s"></div>
+            </div>
+            <p>Analyzing your health data...</p>
+        </div>
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
